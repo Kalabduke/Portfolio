@@ -68,11 +68,11 @@ function initThemeLamp() {
   };
 
   const pullThenToggle = () => {
+    toggleLight();
     lamp.classList.add('pulling');
     setTimeout(() => {
       lamp.classList.remove('pulling');
-      toggleLight();
-    }, 260);
+    }, 240);
   };
 
   lamp.addEventListener('click', () => {
@@ -247,10 +247,9 @@ function initProjectFilter() {
   const input = document.getElementById('projectSearch');
   const filterBtns = [...document.querySelectorAll('.filter-btn')];
   const cards = [...document.querySelectorAll('.project[data-tags]')];
-  const countEl = document.getElementById('projCount');
+    const countEl = document.getElementById('projCount');
   const emptyEl = document.getElementById('projEmpty');
   const resetBtn = document.getElementById('resetProjFilter');
-  const soonCard = document.querySelector('.project--soon');
 
   if (!cards.length) return;
 
@@ -271,13 +270,12 @@ function initProjectFilter() {
       if (show) visible++;
     });
 
-    if (soonCard) soonCard.hidden = activeCat !== 'all' || Boolean(q);
     if (emptyEl) emptyEl.hidden = visible > 0;
     if (countEl) {
       countEl.textContent =
         activeCat === 'all' && !q
-          ? `Showing all ${cards.length} builds`
-          : `Showing ${visible} matching build${visible === 1 ? '' : 's'}`;
+          ? `${cards.length} shipped projects`
+          : `${visible} matching project${visible === 1 ? '' : 's'}`;
     }
   };
 
@@ -307,6 +305,11 @@ function initProjectFilter() {
 function initMotionAndPolish() {
   const reduced = prefersReducedMotion();
 
+  const inputs = document.querySelectorAll('.project[data-tags]');
+  if (inputs.length) {
+    // Timeline draw progress preserves structural alignment
+  }
+
   const timeline = document.querySelector('.timeline');
   if (timeline) {
     let queued = false;
@@ -322,35 +325,6 @@ function initMotionAndPolish() {
       if (!queued) { queued = true; requestAnimationFrame(draw); }
     }, { passive: true });
     draw();
-  }
-
-  const layers = [
-    [document.querySelector('.snippet--a'), 0.03],
-    [document.querySelector('.snippet--b'), 0.055],
-    [document.querySelector('.snippet--c'), 0.075],
-  ].filter(([el]) => el);
-
-  if (layers.length && !reduced) {
-    let queued = false;
-    const drift = () => {
-      const y = Math.min(window.scrollY, 900);
-      for (const [el, speed] of layers) {
-        el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
-      }
-      queued = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!queued) { queued = true; requestAnimationFrame(drift); }
-    }, { passive: true });
-  }
-
-  const card = document.querySelector('.app-mock');
-  if (card && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
-      card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
-    }, { passive: true });
   }
 
   if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
