@@ -1,309 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Projects by Kaleab Abduke, Odoo Developer. Featuring Pulse, a realtime status-sharing and messaging app, SignLang, a sign language learning app, OCR Studio, Nearby Gas, a native Android gas station finder, Chatter, an Android messaging and calling app, and an AI-cleaned network traffic analysis pipeline.">
-    <!-- Open Graph / Social Media Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sosaportfolio.netlify.app/projects.html">
-    <meta property="og:site_name" content="Kaleab Abduke">
-    <meta property="og:title" content="Projects | Kaleab Abduke - Developer">
-    <meta property="og:description"
-        content="Pulse, a realtime status-sharing and messaging app (PWA + Android), SignLang, a sign language learning app, OCR Studio, Nearby Gas, a native Android gas station finder, Chatter, an Android messaging and calling app, and an AI-cleaned network traffic analysis pipeline.">
-    <meta property="og:image" content="https://sosaportfolio.netlify.app/assets/og-cover.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Projects | Kaleab Abduke">
-    <meta name="twitter:description" content="Pulse, a realtime status-sharing and messaging app, SignLang, OCR Studio, Nearby Gas, a native Android gas station finder, Chatter, an Android messaging and calling app, and an AI-cleaned network traffic analysis pipeline.">
-    <meta name="twitter:image" content="https://sosaportfolio.netlify.app/assets/og-cover.png">
-    <meta name="theme-color" content="#0E0D0B">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F2EC">
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="assets/icon-192.png">
-    <title>Projects | Kaleab Abduke</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261103">
-    <script>
-        // Apply saved theme before first paint (no flash)
-        try {
-            if (localStorage.getItem('theme') === 'light') {
-                document.documentElement.classList.add('light-mode');
-            }
-        } catch (e) {}
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Kaleab Abduke</title>
+  <meta name="description" content="Selected projects by Kaleab Abduke: Pulse realtime messaging, SignLang, Network Traffic & Spark MLlib pipeline, OCR Studio, Nearby Gas, Chatter, and Rental Ethiopia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sosaportfolio.netlify.app/projects.html">
+  <meta property="og:site_name" content="Kaleab Abduke">
+  <meta property="og:title" content="Projects | Kaleab Abduke">
+  <meta property="og:image" content="https://sosaportfolio.netlify.app/assets/og-cover.png">
+  <meta name="theme-color" content="#0E0D0B">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230E0D0B'/><text x='32' y='43' font-family='Archivo,Inter,sans-serif' font-size='26' font-weight='800' fill='%23F2EFE9' text-anchor='middle'>KA</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="tokens.css?v=20261202b">
+  <link rel="stylesheet" href="style.css?v=20261202b">
 </head>
-
 <body>
 
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <div class="room-light" aria-hidden="true"></div>
-    <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="room-light" aria-hidden="true"></div>
 
-    <nav class="navbar">
-        <div class="nav-container container">
-            <div class="nav-logo">
-                <a href="index.html"><span class="logo-text">Kaleab<em>.</em></span></a>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="index.html#about" class="nav-link">About</a></li>
-                <li class="nav-item"><a href="projects.html" class="nav-link active">Projects</a></li>
-                <li class="nav-item"><a href="index.html#cv" class="nav-link">CV</a></li>
-                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="lamp-container" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle light / dark mode" aria-pressed="false">
-                <div class="ceiling-mount"></div>
-                <div class="wire"></div>
-                <div class="wire-connector"></div>
-                <div class="lamp-body">
-                    <div class="led-ring"></div>
-                    <div class="core-light"></div>
-                    <div class="light-beam"></div>
-                    <div class="pull-tab"></div>
-                </div>
-            </div>
-            <div class="nav-toggle" id="mobile-menu" aria-label="Toggle menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
+<div class="lamp-container" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle light / dark mode" aria-pressed="false">
+  <div class="ceiling-mount"></div>
+  <div class="wire"></div>
+  <div class="wire-connector"></div>
+  <div class="lamp-body">
+    <div class="led-ring"></div>
+    <div class="core-light"></div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">KA</span>
+      <span class="brand-name">Kaleab<em>.</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary pages">
+      <a href="index.html#about"><span class="nav-i mono" aria-hidden="true">[01]</span>About</a>
+      <a href="index.html#skills"><span class="nav-i mono" aria-hidden="true">[02]</span>Skills</a>
+      <a href="index.html#system"><span class="nav-i mono" aria-hidden="true">[03]</span>System</a>
+      <a href="projects.html" class="active"><span class="nav-i mono" aria-hidden="true">[04]</span>Projects</a>
+      <a href="index.html#cv"><span class="nav-i mono" aria-hidden="true">[05]</span>CV</a>
+      <a href="contact.html"><span class="nav-i mono" aria-hidden="true">[06]</span>Contact</a>
     </nav>
 
-    <header class="page-hero">
-        <div class="container">
-            <div class="ph-kicker">
-                <span class="label label--accent">Selected Work</span>
-            </div>
-            <h1>Projects<span class="line--outline">.</span></h1>
-            <p>A selection of things I've designed, built and shipped, from realtime
-                consumer apps to data pipelines.</p>
+    <div class="bar-actions">
+      <a class="btn btn--primary" href="contact.html">Email me</a>
+      <button class="menu-toggle" id="mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="index.html#about">About</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="index.html#system">System 3D</a>
+    <a href="projects.html">Projects</a>
+    <a href="index.html#cv">CV</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="mono sec-i">Selected Work · 2024–2026</p>
+      <h1>Projects<em style="font-style:normal;color:var(--accent)">.</em></h1>
+      <p>A selection of software I designed, engineered and shipped — from realtime messaging and native Android apps to Spark streaming pipelines.</p>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="proj-controls">
+        <div class="proj-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <label for="projectSearch" class="sr-only">Filter projects</label>
+          <input id="projectSearch" type="search" placeholder="Filter by project, language or tool (e.g. Kotlin, Spark, Telebirr)…">
         </div>
-    </header>
-
-    <section class="section">
-        <div class="container">
-            <!-- Pulse -->
-            <article class="project-row reveal" data-tilt>
-                <div class="proj-num">01</div>
-                <div class="proj-body">
-                    <h3 class="proj-title">Pulse · Realtime Status &amp; Messaging</h3>
-                    <p class="proj-desc">
-                        A realtime social app to share emoji, photo &amp; video status updates and
-                        chat with friends. DMs come with read receipts, reactions, live typing and
-                        in-chat search, all synced instantly via Supabase Realtime. Ships as a PWA
-                        and a native Android APK with Firebase push notifications that work even
-                        when the app is closed.
-                    </p>
-                    <div class="proj-meta">
-                        <span>JavaScript</span><span>Supabase</span><span>Realtime</span>
-                        <span>Vercel</span><span>Capacitor</span><span>FCM Push</span>
-                    </div>
-                    <div class="proj-links">
-                        <a href="https://pulse-gray-eight.vercel.app/" target="_blank" rel="noopener noreferrer">
-                            Live Demo
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                        <a href="https://github.com/Kalabduke/Pulse" target="_blank" rel="noopener noreferrer">
-                            Github
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- SignLang -->
-            <article class="project-row reveal" data-tilt>
-                <div class="proj-num">02</div>
-                <div class="proj-body">
-                    <h3 class="proj-title">SignLang · Learn Sign Language</h3>
-                    <p class="proj-desc">
-                        A teaching-first sign language app. Type any word or letter and
-                        SignLang shows you how to sign it, with video snippets for words
-                        and illustrated handshapes for the alphabet. Built for new
-                        learners of American Sign Language, with Ethiopian Sign Language
-                        on the roadmap.
-                    </p>
-                    <div class="proj-meta">
-                        <span>React</span><span>TypeScript</span><span>Tailwind</span>
-                        <span>Vite</span><span>Flutter</span><span>Netlify</span>
-                    </div>
-                    <div class="proj-links">
-                        <a href="https://signlang1.netlify.app/" target="_blank" rel="noopener noreferrer">
-                            Live Demo
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                        <a href="https://github.com/Kalabduke/SignLang" target="_blank" rel="noopener noreferrer">
-                            Github
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Network pipeline -->
-            <article class="project-row reveal" data-tilt>
-                <div class="proj-num">03</div>
-                <div class="proj-body">
-                    <h3 class="proj-title">Network Traffic &amp; Log Analysis</h3>
-                    <p class="proj-desc">
-                        A real-time pipeline that captures network traffic and system logs with
-                        Packetbeat and Filebeat, streams them through Kafka and cleans them in Spark
-                        before they reach Elasticsearch. A trained Spark MLlib model scores every
-                        record for quality, so the cleaning follows the traffic instead of a fixed
-                        list of rules, and a detection layer flags port scans, host sweeps,
-                        brute-force bursts and data exfiltration. Records land in typed, ordered
-                        indices that are ready to visualise in Kibana. Originally built during my
-                        internship at INSA.
-                    </p>
-                    <p class="proj-desc">
-                        <strong>How it works.</strong> Two Spark jobs do the work. A training job
-                        learns from the pipeline's own accept-and-reject history, fits a classifier
-                        and tunes its decision threshold, then saves the model. A serving job loads
-                        that model, scores every incoming record and routes it to one of three
-                        indices, clean, flagged or quarantined, each with the reason it landed
-                        there. The original hand-written rules stay in place as a safety net, so a
-                        missing model degrades the pipeline to its old behaviour instead of
-                        stopping it.
-                    </p>
-                    <div class="proj-meta">
-                        <span>Python</span><span>Apache Spark</span><span>Spark MLlib</span>
-                        <span>Apache Kafka</span><span>Elasticsearch</span><span>Kibana</span>
-                        <span>Packetbeat</span>
-                    </div>
-                    <div class="proj-links">
-                        <a href="https://github.com/Kalabduke/network-analysis" target="_blank" rel="noopener noreferrer">
-                            Github
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- OCR Studio -->
-            <article class="project-row reveal" data-tilt>
-                <div class="proj-num">04</div>
-                <div class="proj-body">
-                    <h3 class="proj-title">OCR Studio · In-Browser Text Recognition</h3>
-                    <p class="proj-desc">
-                        A fully client-side OCR website that reads text from images and PDFs
-                        without ever uploading anything. Supports printed documents, screenshots,
-                        tables, and handwriting (via TrOCR AI). Works offline after first load,
-                        handles 30 languages including Amharic, and processes multi-page PDFs and
-                        batch uploads — all inside the browser tab.
-                    </p>
-                    <div class="proj-meta">
-                        <span>JavaScript</span><span>Tesseract.js</span><span>TrOCR</span>
-                        <span>PDF.js</span><span>ONNX</span><span>GitHub Pages</span>
-                    </div>
-                    <div class="proj-links">
-                        <a href="https://kalabduke.github.io/ocr-studio/" target="_blank" rel="noopener noreferrer">
-                            Live Demo
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                        <a href="https://github.com/Kalabduke/ocr-studio" target="_blank" rel="noopener noreferrer">
-                            Github
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Nearby Gas -->
-            <article class="project-row reveal" data-tilt>
-                <div class="proj-num">05</div>
-                <div class="proj-body">
-                    <h3 class="proj-title">Nearby Gas · Find &amp; Route to Fuel</h3>
-                    <p class="proj-desc">
-                        A native Android app that finds the gas stations around you, plots them on
-                        an OpenStreetMap map and routes you to the one you pick using live traffic.
-                        Nearby search runs through the TomTom API, favourites and your own saved
-                        stations stay available offline in Room, and the map switches between five
-                        styles. Built with Kotlin, Jetpack Compose and Hilt on an MVVM architecture.
-                    </p>
-                    <div class="proj-meta">
-                        <span>Kotlin</span><span>Jetpack Compose</span><span>Hilt</span>
-                        <span>Room</span><span>osmdroid</span><span>TomTom API</span>
-                    </div>
-                    <div class="proj-links">
-                        <a href="https://github.com/Kalabduke/GasStationTracking" target="_blank" rel="noopener noreferrer">
-                            Github
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Chatter -->
-            <article class="project-row reveal" data-tilt>
-                <div class="proj-num">06</div>
-                <div class="proj-body">
-                    <h3 class="proj-title">Chatter · Messaging &amp; Calls</h3>
-                    <p class="proj-desc">
-                        An Android messaging app with voice and video calling. Sign up with an
-                        email address, then start a conversation or a call with someone simply by
-                        typing their address. Accounts run on Firebase Auth, while messaging and
-                        calling run on ZEGOCLOUD's chat and call kits, wired together with Hilt
-                        and Jetpack Compose.
-                    </p>
-                    <div class="proj-meta">
-                        <span>Kotlin</span><span>Jetpack Compose</span><span>Firebase</span>
-                        <span>ZEGOCLOUD</span><span>Hilt</span><span>MVVM</span>
-                    </div>
-                    <div class="proj-links">
-                        <a href="https://github.com/Kalabduke/Chatter" target="_blank" rel="noopener noreferrer">
-                            Github
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Rental Ethiopia -->
-            <article class="project-row reveal" data-tilt>
-                <div class="proj-num">07</div>
-                <div class="proj-body">
-                    <h3 class="proj-title">Rental Ethiopia · Rental Marketplace</h3>
-                    <p class="proj-desc">
-                        A bilingual rental marketplace for Ethiopia. Renters can browse homes and unlock
-                        landlord contact details, while landlords publish and manage listings, track views,
-                        and respond to inquiries. Includes Telegram sign-in and reviewed Telebirr and CBE payments.
-                    </p>
-                    <div class="proj-links">
-                        <a href="https://rental-ethiopia.ethiodeploy.com/" target="_blank" rel="noopener noreferrer">
-                            Visit Website
-                            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Coming soon -->
-            <article class="project-row reveal" data-tilt>
-                <div class="proj-num">08</div>
-                <div class="proj-body">
-                    <h3 class="proj-title">More Coming Soon</h3>
-                    <p class="proj-desc">Watch this space, new projects are always in the works.</p>
-                </div>
-            </article>
+        <div class="proj-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-cat="realtime" aria-pressed="false">Web &amp; Realtime</button>
+          <button type="button" class="filter-btn" data-cat="android" aria-pressed="false">Android</button>
+          <button type="button" class="filter-btn" data-cat="data" aria-pressed="false">Data &amp; AI</button>
+          <button type="button" class="filter-btn" data-cat="enterprise" aria-pressed="false">Marketplace</button>
         </div>
-    </section>
+      </div>
 
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p>© <span id="current-year">2026</span> Kaleab Abduke Abagaro. All rights reserved.</p>
-            <p><a href="mailto:kalabduke@gmail.com">kalabduke@gmail.com</a></p>
-        </div>
-    </footer>
+      <p class="proj-count mono" id="projCount">Showing all 7 shipped projects</p>
 
-    <script src="script.js"></script>
-    <script>
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+      <ol class="projects">
+        <li class="project is-link" data-cat="realtime android" data-tags="pulse realtime status messaging javascript supabase vercel capacitor fcm push android pwa">
+          <a class="card-hit" href="https://pulse-gray-eight.vercel.app/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
+          <span class="p-index mono">01</span>
+          <div class="p-body">
+            <h3><a href="https://pulse-gray-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Pulse · Realtime Status &amp; Messaging</a></h3>
+            <p>A realtime social app to share emoji, photo &amp; video status updates and chat with friends. DMs come with read receipts, reactions, live typing and in-chat search synced via Supabase Realtime, shipping as both a PWA and native Android APK with FCM push.</p>
+            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">Supabase</li><li class="chip">Realtime</li><li class="chip">Vercel</li><li class="chip">Capacitor</li><li class="chip">FCM Push</li></ul>
+          </div>
+          <div class="p-links">
+            <a href="https://pulse-gray-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            <a href="https://github.com/Kalabduke/Pulse" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </li>
+
+        <li class="project is-link" data-cat="realtime android" data-tags="signlang sign language react typescript tailwind vite flutter netlify asl ethiopian">
+          <a class="card-hit" href="https://signlang1.netlify.app/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
+          <span class="p-index mono">02</span>
+          <div class="p-body">
+            <h3><a href="https://signlang1.netlify.app/" target="_blank" rel="noopener noreferrer">SignLang · Learn Sign Language</a></h3>
+            <p>Teaching-first sign language app showing video snippets and illustrated handshapes for words and letters, built for ASL learners with Ethiopian Sign Language on the roadmap.</p>
+            <ul class="chips"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Tailwind</li><li class="chip">Vite</li><li class="chip">Flutter</li><li class="chip">Netlify</li></ul>
+          </div>
+          <div class="p-links">
+            <a href="https://signlang1.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            <a href="https://github.com/Kalabduke/SignLang" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </li>
+
+        <li class="project is-link" data-cat="data" data-tags="network traffic log analysis python apache spark mllib kafka elasticsearch kibana packetbeat filebeat insa">
+          <a class="card-hit" href="https://github.com/Kalabduke/network-analysis" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
+          <span class="p-index mono">03</span>
+          <div class="p-body">
+            <h3><a href="https://github.com/Kalabduke/network-analysis" target="_blank" rel="noopener noreferrer">Network Traffic &amp; Log Analysis</a></h3>
+            <p>A real-time pipeline capturing network traffic and logs via Packetbeat &amp; Filebeat into Kafka, scored by a trained Spark MLlib quality classifier before routing to clean, flagged, or quarantined Elasticsearch indices — with rule fallbacks so ingestion stays resilient. Originally built at INSA (<a href="index.html#system" style="color:var(--accent-text)">inspect 3D cutaway ↗</a>).</p>
+            <ul class="chips"><li class="chip">Python</li><li class="chip">Apache Spark</li><li class="chip">Spark MLlib</li><li class="chip">Kafka</li><li class="chip">Elasticsearch</li><li class="chip">Kibana</li></ul>
+          </div>
+          <div class="p-links"><a href="https://github.com/Kalabduke/network-analysis" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </li>
+
+        <li class="project is-link" data-cat="data realtime" data-tags="ocr studio text recognition javascript tesseract trocr pdfjs onnx amharic offline">
+          <a class="card-hit" href="https://kalabduke.github.io/ocr-studio/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
+          <span class="p-index mono">04</span>
+          <div class="p-body">
+            <h3><a href="https://kalabduke.github.io/ocr-studio/" target="_blank" rel="noopener noreferrer">OCR Studio · In-Browser Text Recognition</a></h3>
+            <p>Fully client-side OCR reading printed documents, screenshots, tables, and handwriting (TrOCR AI) offline across 30 languages including Amharic, processing multi-page PDFs right inside the browser tab.</p>
+            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">Tesseract.js</li><li class="chip">TrOCR</li><li class="chip">PDF.js</li><li class="chip">ONNX</li></ul>
+          </div>
+          <div class="p-links">
+            <a href="https://kalabduke.github.io/ocr-studio/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            <a href="https://github.com/Kalabduke/ocr-studio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </li>
+
+        <li class="project is-link" data-cat="android" data-tags="nearby gas fuel android kotlin jetpack compose hilt room osmdroid tomtom map">
+          <a class="card-hit" href="https://github.com/Kalabduke/GasStationTracking" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
+          <span class="p-index mono">05</span>
+          <div class="p-body">
+            <h3><a href="https://github.com/Kalabduke/GasStationTracking" target="_blank" rel="noopener noreferrer">Nearby Gas · Find &amp; Route to Fuel</a></h3>
+            <p>Native Android app built with Kotlin, Jetpack Compose, Hilt, and Room featuring OpenStreetMap five-style mapping, TomTom nearby traffic search, and offline saved stations.</p>
+            <ul class="chips"><li class="chip">Kotlin</li><li class="chip">Jetpack Compose</li><li class="chip">Hilt</li><li class="chip">Room</li><li class="chip">osmdroid</li><li class="chip">TomTom API</li></ul>
+          </div>
+          <div class="p-links"><a href="https://github.com/Kalabduke/GasStationTracking" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </li>
+
+        <li class="project is-link" data-cat="android realtime" data-tags="chatter messaging calls android kotlin jetpack compose firebase auth zegocloud mvvm">
+          <a class="card-hit" href="https://github.com/Kalabduke/Chatter" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
+          <span class="p-index mono">06</span>
+          <div class="p-body">
+            <h3><a href="https://github.com/Kalabduke/Chatter" target="_blank" rel="noopener noreferrer">Chatter · Messaging &amp; Calls</a></h3>
+            <p>Native Android voice/video calling and messaging app backed by Firebase Auth and ZEGOCLOUD kits with Hilt and Jetpack Compose MVVM architecture.</p>
+            <ul class="chips"><li class="chip">Kotlin</li><li class="chip">Jetpack Compose</li><li class="chip">Firebase</li><li class="chip">ZEGOCLOUD</li><li class="chip">Hilt</li></ul>
+          </div>
+          <div class="p-links"><a href="https://github.com/Kalabduke/Chatter" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </li>
+
+        <li class="project is-link" data-cat="enterprise realtime" data-tags="rental ethiopia marketplace bilingual telegram telebirr cbe real estate listings">
+          <a class="card-hit" href="https://rental-ethiopia.ethiodeploy.com/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
+          <span class="p-index mono">07</span>
+          <div class="p-body">
+            <h3><a href="https://rental-ethiopia.ethiodeploy.com/" target="_blank" rel="noopener noreferrer">Rental Ethiopia · Rental Marketplace</a></h3>
+            <p>Bilingual Ethiopian rental marketplace with Telegram sign-in, landlord analytics &amp; listing workflows, and reviewed Telebirr and CBE payment verification.</p>
+            <ul class="chips"><li class="chip">Bilingual EN/AM</li><li class="chip">Telegram Auth</li><li class="chip">Telebirr</li><li class="chip">CBE Payments</li></ul>
+          </div>
+          <div class="p-links"><a href="https://rental-ethiopia.ethiodeploy.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a></div>
+        </li>
+      </ol>
+
+      <div class="empty-projects" id="projEmpty" hidden>
+        <p>No matching projects found.</p>
+        <button type="button" class="btn btn--secondary" id="resetProjFilter" style="margin-top:12px">Show all projects</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">KA</span>
+      <div><p class="footer-name">Kaleab Abduke Abagaro</p><p class="mono" style="font-size:11.5px">Addis Ababa, Ethiopia</p></div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home Overview</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="wrap"><p class="legal">© <span id="current-year">2026</span> Kaleab Abduke Abagaro. All rights reserved.</p></div>
+</footer>
+
+<script src="script.js?v=20261202b"></script>
 </body>
-
 </html>

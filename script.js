@@ -1,596 +1,541 @@
-// ============================================================
-// CONFIGURATION: update these before deploying
-// ============================================================
+/* ============================================================
+   Kaleab Abduke — Merged Portfolio Interactions
+   Original smooth lamp theme crossfade + DeepSeek 3D cutaway,
+   timeline draw, live project filter, copy & Formspree.
+   ============================================================ */
 
-// Formspree: sign up at https://formspree.io → New form → copy the ID
-// e.g. if your endpoint is https://formspree.io/f/xyzabcde, set 'xyzabcde'
 const FORMSPREE_FORM_ID = 'mwvrprgw';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/' + FORMSPREE_FORM_ID;
 window.FORMSPREE_ENDPOINT = FORMSPREE_ENDPOINT;
-
-// ============================================================
-// SKILLS & ARCHITECTURAL DOMAINS
-// ============================================================
-const SKILLS_DOMAINS = [
-    {
-        category: 'Enterprise & Backend Architecture',
-        description: 'Mission-critical business workflows, automated accounting / leasing engines, and relational schema optimization.',
-        skills: ['Odoo ERP', 'Python', 'PostgreSQL', 'REST APIs', 'Linux (Ubuntu)', 'Systemd Automation']
-    },
-    {
-        category: 'Mobile & Client Engineering',
-        description: 'Native Android and reactive cross-platform applications with offline-first persistence and responsive UX.',
-        skills: ['Android (Kotlin)', 'Jetpack Compose', 'Hilt & Room', 'React & TypeScript', 'Flutter', 'Tailwind CSS']
-    },
-    {
-        category: 'Distributed Streaming & Data',
-        description: 'Real-time telemetry pipelines, log stream classification, and automated indexing.',
-        skills: ['Apache Kafka', 'Apache Spark', 'Spark MLlib', 'Elasticsearch', 'Kibana', 'Packetbeat / Filebeat']
-    },
-    {
-        category: 'Modern Web & Cloud Infrastructure',
-        description: 'Full-stack applications, real-time WebSocket synchronization, and containerized deployments.',
-        skills: ['JavaScript (ESNext)', 'Next.js', 'Supabase Realtime', 'Firebase (FCM/Auth)', 'Docker', 'Vercel / Netlify']
-    }
-];
-
-function renderSkillDots() {
-    const container = document.getElementById('skill-dots-container');
-    if (!container) return;
-    container.innerHTML = '';
-    container.className = 'skills-domain-grid';
-
-    SKILLS_DOMAINS.forEach((domain, idx) => {
-        const card = document.createElement('div');
-        card.className = `skill-domain-card reveal reveal-delay-${idx + 1}`;
-
-        const header = document.createElement('div');
-        header.className = 'sd-header';
-
-        const title = document.createElement('h3');
-        title.className = 'sd-title';
-        title.textContent = domain.category;
-
-        const desc = document.createElement('p');
-        desc.className = 'sd-desc';
-        desc.textContent = domain.description;
-
-        header.appendChild(title);
-        header.appendChild(desc);
-
-        const tags = document.createElement('div');
-        tags.className = 'sd-tags';
-        domain.skills.forEach(skill => {
-            const tag = document.createElement('span');
-            tag.className = 'sd-tag';
-            tag.textContent = skill;
-            tags.appendChild(tag);
-        });
-
-        card.appendChild(header);
-        card.appendChild(tags);
-        container.appendChild(card);
-    });
-}
-
-// ============================================================
-// REVEAL ON SCROLL
-// ============================================================
-function initReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-        els.forEach(el => el.classList.add('in'));
-        return;
-    }
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('in');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(el => observer.observe(el));
-}
-
-// ============================================================
-// MOBILE NAVIGATION — slide-in sidebar + backdrop overlay
-// ============================================================
-function initMobileMenu() {
-    const toggle = document.getElementById('mobile-menu');
-    const menu = document.querySelector('.nav-menu');
-    const overlay = document.getElementById('nav-overlay');
-    if (!toggle || !menu) return;
-
-    const setOpen = (open) => {
-        menu.classList.toggle('active', open);
-        toggle.classList.toggle('active', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (overlay) overlay.classList.toggle('active', open);
-        document.body.style.overflow = open ? 'hidden' : '';
-    };
-
-    toggle.addEventListener('click', () => {
-        setOpen(!menu.classList.contains('active'));
-    });
-
-    // Close when a link is clicked
-    menu.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => setOpen(false));
-    });
-
-    // Close on backdrop click
-    if (overlay) {
-        overlay.addEventListener('click', () => setOpen(false));
-    }
-
-    // Close on Escape
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setOpen(false);
-    });
-}
-
-// ============================================================
-// NAVBAR SCROLL STATE
-// ============================================================
-function initNavbar() {
-    const navbar = document.querySelector('.navbar');
-    if (!navbar) return;
-    window.addEventListener('scroll', () => {
-        navbar.style.borderBottomColor =
-            window.scrollY > 8 ? 'var(--line)' : 'var(--line-soft)';
-    }, { passive: true });
-}
-
-// ============================================================
-// NOTIFICATION TOAST
-// ============================================================
-function showNotification(message, type = 'info') {
-    const notification = document.createElement('div');
-    notification.textContent = message;
-    notification.style.cssText = `
-        position: fixed;
-        top: 90px;
-        right: 20px;
-        background: ${type === 'success' ? '#1E1B16' : type === 'error' ? '#2A1410' : '#171510'};
-        color: #F2EFE9;
-        border: 1px solid ${type === 'success' ? 'rgba(154,219,255,0.4)' : 'rgba(255,120,90,0.4)'};
-        border-radius: 0;
-        padding: 14px 20px;
-        z-index: 10000;
-        font-size: 13px;
-        letter-spacing: 0.02em;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-        max-width: 300px;
-        opacity: 0;
-        transform: translateY(-8px);
-        transition: opacity 0.3s ease, transform 0.3s ease;
-    `;
-    document.body.appendChild(notification);
-    requestAnimationFrame(() => {
-        notification.style.opacity = '1';
-        notification.style.transform = 'translateY(0)';
-    });
-    setTimeout(() => {
-        notification.style.opacity = '0';
-        notification.style.transform = 'translateY(-8px)';
-        setTimeout(() => notification.remove(), 350);
-    }, 4500);
-}
-
-// ============================================================
-// CONTACT FORM (index.html)
-// ============================================================
-function initContactForm() {
-    const form = document.querySelector('.contact-form#contactForm');
-    if (!form) return;
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const formData = new FormData(this);
-        const name = formData.get('name');
-        const email = formData.get('email');
-        const subject = formData.get('subject');
-        const message = formData.get('message');
-
-        if (!name || !email || !subject || !message) {
-            showNotification('Please fill in all fields', 'error');
-            return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            showNotification('Please enter a valid email address', 'error');
-            return;
-        }
-
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const original = submitBtn ? submitBtn.textContent : '';
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-        }
-
-        fetch(FORMSPREE_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, subject, message })
-        })
-            .then(r => r.json())
-            .then(data => {
-                if (data.ok) {
-                    showNotification('Message sent! I\'ll get back to you soon.', 'success');
-                    form.reset();
-                } else {
-                    showNotification('Something went wrong. Try again or email me directly.', 'error');
-                }
-            })
-            .catch(() => {
-                showNotification('Could not send. Check your connection or email me directly.', 'error');
-            })
-            .finally(() => {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = original;
-                }
-            });
-    });
-}
-
-// ============================================================
-// CV DOWNLOAD / PRINT
-// ============================================================
 const CV_PDF_PATH = 'cv/Kaleab-Abduke-cv.pdf';
 
-function initCvButtons() {
-    const downloadBtn = document.getElementById('download-cv-btn');
-    const printBtn = document.getElementById('print-cv-btn');
-
-    if (downloadBtn) {
-        downloadBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            fetch(CV_PDF_PATH, { method: 'HEAD' })
-                .then(res => {
-                    if (res.ok) {
-                        const link = document.createElement('a');
-                        link.href = CV_PDF_PATH;
-                        link.download = 'Kaleab-Abduke-CV.pdf';
-                        link.click();
-                        showNotification('CV download started!', 'success');
-                    } else {
-                        showNotification('CV file not found. Add your PDF to the cv folder.', 'error');
-                    }
-                })
-                .catch(() => showNotification('CV file not found. Add your PDF to the cv folder.', 'error'));
-        });
-    }
-
-    if (printBtn) {
-        printBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const win = window.open(CV_PDF_PATH, '_blank', 'noopener,noreferrer');
-            if (win) {
-                showNotification('CV opened in a new tab. Press Ctrl/Cmd+P to print.', 'info');
-            } else {
-                showNotification('Allow pop-ups for this site, then try again.', 'error');
-            }
-        });
-    }
-}
-
-// ============================================================
-// MODERN INTERACTIONS — scroll progress, scrollspy, copy email,
-// custom cursor, parallax, count-up, 3D tilt, view transitions
-// ============================================================
-
 const prefersReducedMotion = () =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Skill dots: stagger-fill when the row scrolls into view
-function initSkillStagger() {
-    const rows = [...document.querySelectorAll('.skill-row')];
-    if (!rows.length) return;
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const dots = entry.target.querySelectorAll('.skill-dots i');
-            dots.forEach((dot, i) => {
-                if (dot.dataset.fill === '1') {
-                    setTimeout(() => dot.classList.add('on'), i * 40);
-                }
-            });
-            observer.unobserve(entry.target);
-        });
-    }, { threshold: 0.4 });
-    rows.forEach(r => observer.observe(r));
+function showToast(message, type = 'info') {
+  const el = document.createElement('div');
+  el.textContent = message;
+  el.setAttribute('role', 'status');
+  el.style.cssText = [
+    'position:fixed',
+    'bottom:24px',
+    'right:24px',
+    'z-index:1200',
+    'padding:11px 16px',
+    'border-radius:8px',
+    'font-size:13px',
+    'font-weight:500',
+    'max-width:320px',
+    'color:#F2EFE9',
+    `background:${type === 'error' ? '#361818' : '#181A1F'}`,
+    `border:1px solid ${type === 'error' ? '#FF7B82' : 'rgba(154,219,255,0.45)'}`,
+    'box-shadow:0 12px 30px rgba(0,0,0,0.4)',
+    'transition:opacity 0.22s ease, transform 0.22s ease',
+  ].join(';');
+  document.body.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(6px)';
+    setTimeout(() => el.remove(), 240);
+  }, 3600);
 }
 
-// Hairline scroll progress bar
-function initScrollProgress() {
-    const bar = document.getElementById('scroll-progress');
-    if (!bar) return;
-    const update = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const p = max > 0 ? window.scrollY / max : 0;
-        bar.style.transform = `scaleX(${p})`;
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-}
+/* ── Original Smooth Ceiling Lamp Toggle ───────────────────── */
+function initThemeLamp() {
+  const lamp = document.getElementById('theme-toggle');
+  if (!lamp) return;
 
-// Scrollspy — highlight the active nav link while scrolling
-function initScrollspy() {
-    const links = [...document.querySelectorAll('.nav-link[href^="#"]')];
-    if (!links.length) return;
-    const sections = links
-        .map(l => document.querySelector(l.getAttribute('href')))
-        .filter(Boolean);
-    if (!sections.length) return;
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const id = '#' + entry.target.id;
-            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
-        });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(s => observer.observe(s));
-}
+  let isOn = document.documentElement.classList.contains('light-mode');
+  let isDragging = false;
+  let startY = 0;
 
-// Copy email to clipboard
-function initCopyEmail() {
-    const btn = document.getElementById('copy-email-btn');
-    if (!btn) return;
-    btn.addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText('kalabduke@gmail.com');
-            showNotification('Email copied to clipboard', 'success');
-        } catch (err) {
-            showNotification('Could not copy. Email me directly instead.', 'error');
-        }
+  const sync = () => {
+    lamp.classList.toggle('on', isOn);
+    lamp.setAttribute('aria-pressed', String(isOn));
+    lamp.setAttribute('aria-label', isOn ? 'Switch to dark mode' : 'Switch to light mode');
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      if (!m.media) m.setAttribute('content', isOn ? '#F5F2EC' : '#0E0D0B');
     });
-}
+  };
 
-// Custom cursor — dot + ring, only on desktop hover-capable pointers
-function initCustomCursor() {
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!canHover || prefersReducedMotion()) return;
-
-    const dot = document.createElement('div');
-    dot.className = 'cursor-dot';
-    const ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-    document.documentElement.classList.add('has-cursor');
-
-    let mx = -100, my = -100, rx = -100, ry = -100, raf = null;
-    const interactive = 'a, button, .project-row, .skill-row, .soft-chip, .proj-links a, .contact-method, .copy-email-btn, .watch-btn, .btn-sharp';
-
-    const loop = () => {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
-        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-        raf = requestAnimationFrame(loop);
-    };
-
-    window.addEventListener('mousemove', (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-
-    document.addEventListener('mouseover', (e) => {
-        ring.classList.toggle('is-hover', !!e.target.closest(interactive));
-    });
-}
-
-// Hero parallax — title lines + background drift on scroll
-function initParallax() {
-    const hero = document.querySelector('.hero');
-    if (!hero || prefersReducedMotion()) return;
-    const lines = hero.querySelectorAll('.hero-title .line');
-    const bg = hero.querySelector('.hero-bg');
-    if (!lines.length && !bg) return;
-    let ticking = false;
-
-    const update = () => {
-        const rect = hero.getBoundingClientRect();
-        const progress = Math.min(Math.max(-rect.top, 0), rect.height);
-        lines.forEach((line, i) => {
-            line.style.transform = `translateY(${progress * (0.08 + i * 0.06)}px)`;
-        });
-        if (bg) {
-            bg.style.transform = `translateY(${progress * 0.12}px) scale(1.02)`;
-        }
-        ticking = false;
-    };
-
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(update);
-        }
-    }, { passive: true });
-    update();
-}
-
-// Count-up stats
-function initCountUp() {
-    const nums = [...document.querySelectorAll('[data-count]')];
-    if (!nums.length) return;
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const target = parseInt(el.dataset.count, 10);
-            observer.unobserve(el);
-            if (prefersReducedMotion()) {
-                el.textContent = target;
-                return;
-            }
-            const duration = 1200;
-            const start = performance.now();
-            const step = (now) => {
-                const t = Math.min((now - start) / duration, 1);
-                const eased = 1 - Math.pow(1 - t, 3);
-                el.textContent = Math.round(target * eased);
-                if (t < 1) requestAnimationFrame(step);
-            };
-            requestAnimationFrame(step);
-        });
-    }, { threshold: 0.4 });
-    nums.forEach(n => observer.observe(n));
-}
-
-// Subtle 3D tilt on [data-tilt] targets
-function initTilt() {
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!canHover || prefersReducedMotion()) return;
-    document.querySelectorAll('[data-tilt]').forEach(el => {
-        const max = 3;
-        el.addEventListener('mousemove', (e) => {
-            const r = el.getBoundingClientRect();
-            const px = (e.clientX - r.left) / r.width - 0.5;
-            const py = (e.clientY - r.top) / r.height - 0.5;
-            el.style.transform = `perspective(900px) rotateX(${(-py * max).toFixed(2)}deg) rotateY(${(px * max).toFixed(2)}deg)`;
-        });
-        el.addEventListener('mouseleave', () => {
-            el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-        });
-    });
-}
-
-// View Transitions API — cross-page fade between internal pages
-function initViewTransitions() {
-    if (!document.startViewTransition || prefersReducedMotion()) return;
-    document.addEventListener('click', (e) => {
-        const link = e.target.closest('a[href]');
-        if (!link) return;
-        const href = link.getAttribute('href');
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || link.target === '_blank') return;
-        const url = new URL(href, location.href);
-        if (url.origin !== location.origin) return;
-        e.preventDefault();
-        document.startViewTransition(() => { location.href = url.href; });
-    });
-}
-
-// ============================================================
-// THEME LAMP — light / dark mode toggle
-// Tap, click or pull the lamp to switch themes
-// ============================================================
-function initThemeToggle() {
-    const lamp = document.getElementById('theme-toggle');
-    if (!lamp) return;
-
-    let isOn = document.documentElement.classList.contains('light-mode');
-    let isDragging = false;
-    let startY = 0;
-
-    const sync = () => {
-        lamp.classList.toggle('on', isOn);
-        lamp.setAttribute('aria-pressed', String(isOn));
-    };
-
-    const toggleLight = () => {
-        isOn = !isOn;
-        document.documentElement.classList.toggle('light-mode', isOn);
-        try {
-            localStorage.setItem('theme', isOn ? 'light' : 'dark');
-        } catch (e) {}
-        // Keep the browser chrome theme in sync with the lamp
-        document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
-            m.setAttribute('content', isOn ? '#F5F2EC' : '#0E0D0B');
-        });
-        sync();
-    };
-
-    const pullThenToggle = () => {
-        lamp.classList.add('pulling');
-        setTimeout(() => {
-            lamp.classList.remove('pulling');
-            toggleLight();
-        }, 300);
-    };
-
-    // Click / tap
-    lamp.addEventListener('click', (e) => {
-        if (!isDragging) pullThenToggle();
-    });
-
-    // Keyboard (role="button")
-    lamp.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            pullThenToggle();
-        }
-    });
-
-    // Mouse drag (pull down)
-    lamp.addEventListener('mousedown', (e) => {
-        isDragging = false;
-        startY = e.clientY;
-    });
-
-    lamp.addEventListener('mousemove', (e) => {
-        if (e.buttons === 1 && Math.abs(e.clientY - startY) > 8) {
-            isDragging = true;
-            lamp.classList.add('pulling');
-        }
-    });
-
-    lamp.addEventListener('mouseup', (e) => {
-        if (isDragging) {
-            lamp.classList.remove('pulling');
-            toggleLight();
-            setTimeout(() => { isDragging = false; }, 100);
-        }
-    });
-
-    // Touch drag
-    lamp.addEventListener('touchstart', (e) => {
-        isDragging = false;
-        startY = e.touches[0].clientY;
-    }, { passive: true });
-
-    lamp.addEventListener('touchmove', (e) => {
-        if (Math.abs(e.touches[0].clientY - startY) > 8) {
-            isDragging = true;
-            lamp.classList.add('pulling');
-        }
-    }, { passive: true });
-
-    lamp.addEventListener('touchend', () => {
-        if (isDragging) {
-            lamp.classList.remove('pulling');
-            toggleLight();
-            setTimeout(() => { isDragging = false; }, 100);
-        }
-    });
-
+  const toggleLight = () => {
+    isOn = !isOn;
+    document.documentElement.classList.toggle('light-mode', isOn);
+    try {
+      localStorage.setItem('theme', isOn ? 'light' : 'dark');
+    } catch {}
     sync();
+  };
+
+  const pullThenToggle = () => {
+    lamp.classList.add('pulling');
+    setTimeout(() => {
+      lamp.classList.remove('pulling');
+      toggleLight();
+    }, 260);
+  };
+
+  lamp.addEventListener('click', () => {
+    if (!isDragging) pullThenToggle();
+  });
+
+  lamp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      pullThenToggle();
+    }
+  });
+
+  lamp.addEventListener('mousedown', (e) => {
+    isDragging = false;
+    startY = e.clientY;
+  });
+  lamp.addEventListener('mousemove', (e) => {
+    if (e.buttons === 1 && Math.abs(e.clientY - startY) > 8) {
+      isDragging = true;
+      lamp.classList.add('pulling');
+    }
+  });
+  lamp.addEventListener('mouseup', () => {
+    if (isDragging) {
+      lamp.classList.remove('pulling');
+      toggleLight();
+      setTimeout(() => { isDragging = false; }, 100);
+    }
+  });
+
+  lamp.addEventListener('touchstart', (e) => {
+    isDragging = false;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  lamp.addEventListener('touchmove', (e) => {
+    if (Math.abs(e.touches[0].clientY - startY) > 8) {
+      isDragging = true;
+      lamp.classList.add('pulling');
+    }
+  }, { passive: true });
+  lamp.addEventListener('touchend', () => {
+    if (isDragging) {
+      lamp.classList.remove('pulling');
+      toggleLight();
+      setTimeout(() => { isDragging = false; }, 100);
+    }
+  });
+
+  sync();
 }
 
-// ============================================================
-// BOOT
-// ============================================================
-document.addEventListener('DOMContentLoaded', () => {
-    renderSkillDots();
-    initReveal();
-    initMobileMenu();
-    initNavbar();
-    initThemeToggle();
-    initContactForm();
-    initCvButtons();
-    initScrollProgress();
-    initSkillStagger();
-    initScrollspy();
-    initCopyEmail();
-    initCustomCursor();
-    initParallax();
-    initCountUp();
-    initTilt();
-    initViewTransitions();
+/* ── Navigation, Mobile Drawer, Scroll Progress & Scrollspy ── */
+function initNavigation() {
+  const progressBar = document.getElementById('scroll-progress');
+  const menuBtn = document.getElementById('mobile-menu');
+  const mobileNav = document.getElementById('mobile-nav');
 
-    const year = document.getElementById('current-year');
-    if (year) year.textContent = new Date().getFullYear();
+  const onScroll = () => {
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, p)).toFixed(4)})`;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (menuBtn && mobileNav) {
+    const setOpen = (open) => {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      mobileNav.hidden = !open;
+    };
+    menuBtn.addEventListener('click', () => {
+      setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+    mobileNav.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  }
+
+  const spyIds = ['about', 'skills', 'system', 'projects', 'cv', 'contact'];
+  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const mockLinks = [...document.querySelectorAll('.mock-list a[href^="#"]')];
+  const targets = spyIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+  if (targets.length && (navLinks.length || mockLinks.length)) {
+    let queued = false;
+    const syncSpy = () => {
+      const line = window.scrollY + 180;
+      let activeId = '';
+      for (const el of targets) {
+        if (el.offsetTop <= line) activeId = '#' + el.id;
+      }
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === activeId));
+      const mockTarget = activeId || '#top';
+      mockLinks.forEach((a) => {
+        if (a.getAttribute('href') === mockTarget) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      queued = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(syncSpy);
+      }
+    }, { passive: true });
+    syncSpy();
+  }
+}
+
+/* ── System CSS-3D Interactive Cutaway ─────────────────────── */
+function initSystemCutaway() {
+  const CAPS = [
+    'Packetbeat and Filebeat pick up network traffic and system logs from the hosts they run on.',
+    'Everything lands on the net.flow Kafka topic, so the pipeline keeps its place when traffic spikes.',
+    'A Spark MLlib model scores each record for quality, so cleaning follows the traffic instead of a fixed rule list.',
+    'A detection layer flags port scans, host sweeps, brute-force bursts and data exfiltration.',
+    'Records land in typed, ordered indices, ready to visualise in Kibana.',
+  ];
+
+  const plates = [...document.querySelectorAll('.plate')];
+  const buttons = [...document.querySelectorAll('.layers button')];
+  const capNum = document.querySelector('.cap-num');
+  const capText = document.querySelector('.cap-text');
+  if (!plates.length || !buttons.length || !capNum || !capText) return;
+
+  const activate = (idx) => {
+    plates.forEach((el, k) => el.classList.toggle('is-active', k === idx));
+    buttons.forEach((el, k) => {
+      el.classList.toggle('is-active', k === idx);
+      el.setAttribute('aria-pressed', String(k === idx));
+    });
+    capNum.textContent = String(idx + 1).padStart(2, '0');
+    capText.textContent = CAPS[idx] || '';
+  };
+
+  buttons.forEach((btn, idx) => {
+    btn.addEventListener('mouseenter', () => activate(idx));
+    btn.addEventListener('focus', () => activate(idx));
+    btn.addEventListener('click', () => activate(idx));
+  });
+  plates.forEach((plate, idx) => {
+    plate.addEventListener('mouseenter', () => activate(idx));
+    plate.addEventListener('click', () => activate(idx));
+  });
+  activate(0);
+
+  const scene = document.getElementById('scene');
+  const stack = document.getElementById('stack');
+  if (scene && stack && !prefersReducedMotion()) {
+    scene.addEventListener('pointermove', (e) => {
+      const r = scene.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5;
+      const dy = (e.clientY - r.top) / r.height - 0.5;
+      stack.style.setProperty('--rx', `${(58 - dy * 14).toFixed(1)}deg`);
+      stack.style.setProperty('--rz', `${(-38 + dx * 16).toFixed(1)}deg`);
+    }, { passive: true });
+    scene.addEventListener('pointerleave', () => {
+      stack.style.removeProperty('--rx');
+      stack.style.removeProperty('--rz');
+    });
+  }
+}
+
+/* ── Live Projects Filter & Instant Search ─────────────────── */
+function initProjectFilter() {
+  const input = document.getElementById('projectSearch');
+  const filterBtns = [...document.querySelectorAll('.filter-btn')];
+  const cards = [...document.querySelectorAll('.project[data-tags]')];
+  const countEl = document.getElementById('projCount');
+  const emptyEl = document.getElementById('projEmpty');
+  const resetBtn = document.getElementById('resetProjFilter');
+  const soonCard = document.querySelector('.project--soon');
+
+  if (!cards.length) return;
+
+  let activeCat = 'all';
+
+  const applyFilter = () => {
+    const q = (input ? input.value : '').trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const tags = (card.dataset.tags || '').toLowerCase();
+      const cat = (card.dataset.cat || '').toLowerCase();
+      const text = card.textContent.toLowerCase();
+      const catMatch = activeCat === 'all' || cat.includes(activeCat);
+      const qMatch = !q || tags.includes(q) || text.includes(q);
+      const show = catMatch && qMatch;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (soonCard) soonCard.hidden = activeCat !== 'all' || Boolean(q);
+    if (emptyEl) emptyEl.hidden = visible > 0;
+    if (countEl) {
+      countEl.textContent =
+        activeCat === 'all' && !q
+          ? `Showing all ${cards.length} builds`
+          : `Showing ${visible} matching build${visible === 1 ? '' : 's'}`;
+    }
+  };
+
+  if (input) input.addEventListener('input', applyFilter);
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat || 'all';
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilter();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      activeCat = 'all';
+      if (input) input.value = '';
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === 'all')));
+      applyFilter();
+    });
+  }
+
+  applyFilter();
+}
+
+/* ── Micro-interactions: Timeline, Ambient Code, Tilt, Reveal ─ */
+function initMotionAndPolish() {
+  const reduced = prefersReducedMotion();
+
+  const timeline = document.querySelector('.timeline');
+  if (timeline) {
+    let queued = false;
+    const draw = () => {
+      const r = timeline.getBoundingClientRect();
+      const span = r.height + window.innerHeight * 0.45;
+      const seen = window.innerHeight * 0.78 - r.top;
+      const p = Math.max(0, Math.min(1, seen / span));
+      timeline.style.setProperty('--draw', p.toFixed(3));
+      queued = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
+    }, { passive: true });
+    draw();
+  }
+
+  const layers = [
+    [document.querySelector('.snippet--a'), 0.03],
+    [document.querySelector('.snippet--b'), 0.055],
+    [document.querySelector('.snippet--c'), 0.075],
+  ].filter(([el]) => el);
+
+  if (layers.length && !reduced) {
+    let queued = false;
+    const drift = () => {
+      const y = Math.min(window.scrollY, 900);
+      for (const [el, speed] of layers) {
+        el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
+      }
+      queued = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(drift); }
+    }, { passive: true });
+  }
+
+  const card = document.querySelector('.app-mock');
+  if (card && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
+      card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
+    }, { passive: true });
+  }
+
+  if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) rotateX(${(-py * 3).toFixed(2)}deg) rotateY(${(px * 3).toFixed(2)}deg)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  const targets = [
+    ...document.querySelectorAll('.skill-group, .timeline > li, .cv-card, .facts-card'),
+  ];
+  if (!reduced && 'IntersectionObserver' in window && targets.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '120px 0px 80px 0px', threshold: 0.01 }
+    );
+    targets.forEach((el) => {
+      const parent = el.parentElement;
+      const idx = parent ? [...parent.children].indexOf(el) : 0;
+      el.style.setProperty('--i', String(Math.max(0, idx)));
+      el.classList.add('reveal-item');
+      if (el.getBoundingClientRect().top <= window.innerHeight + 80) el.classList.add('in');
+      else io.observe(el);
+    });
+  }
+
+  const nums = [...document.querySelectorAll('[data-count]')];
+  if (nums.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        io.unobserve(el);
+        if (reduced || Number.isNaN(target)) return;
+        const pad = el.dataset.pad ? Number(el.dataset.pad) : 0;
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / 700);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = Math.round(target * eased);
+          el.textContent = pad ? String(val).padStart(pad, '0') : String(val);
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    nums.forEach((n) => io.observe(n));
+  }
+}
+
+/* ── Copy Email, Contact Form (Formspree) & Real PDF CV ─────── */
+function initContactAndCv() {
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const label = btn.querySelector('.copy-label');
+      const email = btn.dataset.copy || 'kalabduke@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        if (label) label.textContent = 'Copied';
+        btn.classList.add('is-copied');
+        showToast('Email copied to clipboard');
+      } catch {
+        showToast('Copy failed — use mailto link directly', 'error');
+      }
+      setTimeout(() => {
+        if (label) label.textContent = 'Copy';
+        btn.classList.remove('is-copied');
+      }, 2000);
+    });
+  });
+
+  const downloadBtn = document.getElementById('download-cv-btn');
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      fetch(CV_PDF_PATH, { method: 'HEAD' })
+        .then((res) => {
+          if (!res.ok) throw new Error('Missing PDF');
+          const link = document.createElement('a');
+          link.href = CV_PDF_PATH;
+          link.download = 'Kaleab-Abduke-CV.pdf';
+          link.click();
+          showToast('CV download started');
+        })
+        .catch(() => showToast('CV PDF could not be located', 'error'));
+    });
+  }
+
+  const headerEmailBtn = document.getElementById('header-email-btn');
+  if (headerEmailBtn) {
+    headerEmailBtn.addEventListener('click', (e) => {
+      const targetSection = document.getElementById('contact') || document.getElementById('contactForm');
+      const nameInput = document.getElementById('cf-name');
+      if (targetSection) {
+        e.preventDefault();
+        targetSection.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('kalabduke@gmail.com').catch(() => {});
+        }
+        showToast('Ready to message — kalabduke@gmail.com copied');
+        if (nameInput) {
+          setTimeout(() => nameInput.focus({ preventScroll: true }), 260);
+        }
+      }
+    });
+  }
+
+  const form = document.getElementById('contactForm');
+  const doneEl = document.getElementById('formDone');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const subject = String(formData.get('subject') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+
+      if (!name || !email || !subject || !message) {
+        showToast('Please fill in all fields', 'error');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Please enter a valid email address', 'error');
+        return;
+      }
+
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const original = submitBtn ? submitBtn.textContent : 'Send Message';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      if (doneEl) doneEl.hidden = true;
+
+      fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      })
+        .then((r) => r.json().catch(() => ({ ok: r.ok })).then((data) => ({ ok: r.ok || Boolean(data && data.ok) })))
+        .then(({ ok }) => {
+          if (ok) {
+            showToast("Message sent! I'll get back to you soon.");
+            form.reset();
+            if (doneEl) doneEl.hidden = false;
+          } else {
+            showToast('Something went wrong. Try again or email me directly.', 'error');
+          }
+        })
+        .catch(() => {
+          showToast('Could not send. Check your connection or email me directly.', 'error');
+        })
+        .finally(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = original;
+          }
+        });
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initThemeLamp();
+  initNavigation();
+  initSystemCutaway();
+  initProjectFilter();
+  initMotionAndPolish();
+  initContactAndCv();
+
+  const year = document.getElementById('current-year');
+  if (year) year.textContent = String(new Date().getFullYear());
 });

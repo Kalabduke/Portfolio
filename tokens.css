@@ -1,0 +1,169 @@
+/* ============================================================
+   Kaleab Abduke Portfolio — Design Tokens
+   Preserves the exact original dark (#0E0D0B) and light (#F5F2EC)
+   warm editorial palettes unchanged.
+   ============================================================ */
+
+:root {
+  /* ---- Original Warm Dark Editorial Palette ----------------- */
+  --bg-canvas: #0E0D0B;
+  --bg-band: #12110E;
+  --bg-surface: #171510;
+  --bg-surface-raised: rgba(242, 239, 233, 0.06);
+  --bg-frame: #1E1C16;
+  --bg-control: #171510;
+  --bg-control-hover: #24211A;
+
+  --text-primary: #F2EFE9;
+  --text-secondary: #D4CFC5;
+  --text-muted: #A7A197;
+  --text-dim: #6E6960;
+
+  --border: rgba(242, 239, 233, 0.08);
+  --border-strong: rgba(242, 239, 233, 0.14);
+
+  --accent: #9ADBFF;
+  --accent-hover: #BAE7FF;
+  --accent-text: #9ADBFF;
+  --accent-ink: #0A0A0A;
+  --accent-soft: rgba(154, 219, 255, 0.14);
+  --accent-strong: rgba(154, 219, 255, 0.30);
+
+  --success: #35C56B;
+  --success-text: #5FD08A;
+  --success-soft: rgba(53, 197, 107, 0.16);
+  --danger-text: #FF7B82;
+
+  --wash-1: rgba(242, 239, 233, 0.045);
+  --wash-2: rgba(242, 239, 233, 0.075);
+  --wash-3: rgba(242, 239, 233, 0.12);
+  --grid-line: rgba(242, 239, 233, 0.045);
+
+  --action-bg: #F2EFE9;
+  --action-fg: #0E0D0B;
+  --action-bg-hover: #FFFFFF;
+
+  --nav-bg: rgba(14, 13, 11, 0.88);
+  --scroll-thumb: #2A2722;
+  --shadow-raised: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --focus-ring: 0 0 0 3px var(--accent-soft);
+  --ring: 0 0 0 1px var(--accent);
+
+  /* ---- Lamp (light metal in dark mode) ----------------------- */
+  --lamp-a: #EDEAE4;
+  --lamp-b: #CFCCC5;
+  --lamp-c: #F5F2EC;
+  --lamp-d: #E2DFD7;
+  --lamp-e: #C6C3BB;
+  --lamp-wire-a: #D8D5CE;
+  --lamp-wire-b: #BDBAB2;
+  --lamp-hi: #FFFFFF;
+  --lamp-accent: #C6C3BB;
+  --lamp-ring: rgba(28, 24, 18, 0.16);
+  --lamp-core: rgba(28, 24, 18, 0.12);
+  --lamp-sheen: rgba(28, 24, 18, 0.03);
+  --lamp-on-a: #F5F2EC;
+  --lamp-on-b: #E2DFD7;
+  --lamp-on-c: #C6C3BB;
+
+  /* ---- Typography ------------------------------------------- */
+  --font-display: 'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-md: 14px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --text-display: clamp(1.9rem, 3.8vw, 2.75rem);
+  --text-hero: clamp(2.4rem, 8.6vw, 6.9rem);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  --content-max: 1140px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --section-y: clamp(56px, 7.5vw, 88px);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 0.15s;
+
+  color-scheme: dark;
+}
+
+/* ---- Original Warm Paper Light Mode ------------------------- */
+html.light-mode {
+  --bg-canvas: #F5F2EC;
+  --bg-band: #EFEBE2;
+  --bg-surface: #E8E3D8;
+  --bg-surface-raised: rgba(28, 24, 18, 0.06);
+  --bg-frame: #DFD9CC;
+  --bg-control: #EFEBE2;
+  --bg-control-hover: #E8E3D8;
+
+  --text-primary: #1C1812;
+  --text-secondary: #342F27;
+  --text-muted: #5A544A;
+  --text-dim: #8A8377;
+
+  --border: rgba(28, 24, 18, 0.09);
+  --border-strong: rgba(28, 24, 18, 0.16);
+
+  --accent: #0E7CB8;
+  --accent-hover: #0B6596;
+  --accent-text: #0E7CB8;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(14, 124, 184, 0.12);
+  --accent-strong: rgba(14, 124, 184, 0.28);
+
+  --success: #188B48;
+  --success-text: #15753D;
+  --success-soft: rgba(24, 139, 72, 0.14);
+  --danger-text: #C0141D;
+
+  --wash-1: rgba(28, 24, 18, 0.05);
+  --wash-2: rgba(28, 24, 18, 0.08);
+  --wash-3: rgba(28, 24, 18, 0.12);
+  --grid-line: rgba(28, 24, 18, 0.045);
+
+  --action-bg: #1C1812;
+  --action-fg: #F5F2EC;
+  --action-bg-hover: #332C22;
+
+  --nav-bg: rgba(245, 242, 236, 0.88);
+  --scroll-thumb: #C6C0B2;
+  --shadow-raised: 0 14px 34px rgba(28, 24, 18, 0.08);
+
+  /* Lamp (dark metal in light mode) */
+  --lamp-a: #2A2A35;
+  --lamp-b: #15151A;
+  --lamp-c: #1E1E2E;
+  --lamp-d: #151520;
+  --lamp-e: #0D0D15;
+  --lamp-wire-a: #3A3A45;
+  --lamp-wire-b: #2A2A35;
+  --lamp-hi: #555560;
+  --lamp-accent: #3A3A50;
+  --lamp-ring: rgba(255, 255, 255, 0.08);
+  --lamp-core: rgba(255, 255, 255, 0.12);
+  --lamp-sheen: rgba(255, 255, 255, 0.03);
+  --lamp-on-a: #2A2A3E;
+  --lamp-on-b: #1E1E2E;
+  --lamp-on-c: #151520;
+
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
